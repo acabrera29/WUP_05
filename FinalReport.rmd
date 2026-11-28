@@ -21,7 +21,12 @@ femaleData <- triUmp %>%
 
 <!--In this section you explain what you are trying to show.  Where did the data come from?  What is the research or other question you are trying to answer?.  If you skimp in this section expect to be marked down in your grade. Paint a picture of the project a couple of paragraphs is expected!-->
 
-A new  preventative aides drug (triUmpsal) is under test in clinical trials. Consider only the females, does this drug seem effective?  Hint - use dplyr to obtain that subpopulation with the filter command.
+The data for this project come from a clinical trial testing a new preventative AIDS drug called triUmpsal. The purpose of the study is to determine whether the drug is effective at preventing patients from developing AIDS. The dataset contains information about patients, including their treatment, infection status, gender, LGBTQ identification, and drug use.
+
+For this project, I will focus only on female patients. I will compare females who received the triUmpsal drug with females who received a placebo. By comparing the infection outcomes between these two groups, I hope to determine whether the preventative drug appears to be effective among females.
+
+Variables of interest: treatment, infected.     
+Research Question: Among female patients, does the preventative AIDS drug triUmpsal appear to be effective at preventing AIDS compared to the placebo?
 
 $H_O$ :There is no relationship between treatment and developing AIDS among female patients.
 
@@ -29,7 +34,13 @@ $H_A$ :There is a relationship between treatment and developing AIDS among femal
 
 # Methods
 
-For this assigment, I'm going to use the cat_cat file because our vairables are both catagorical :)
+For this project, I will use categorical versus categorical (Cat-Cat) analysis because both variables are categorical.
+
+Treatment is a categorical variable with two categories: drug and placebo. Infected is also a categorical variable with two categories: AIDS and none.
+
+I will use bar charts to compare the infection outcomes between the drug and placebo groups. I will also use frequency tables and percentages to numerically compare the two groups.
+
+For inferential analysis, I will use a chi-square test of independence to determine whether there is a statistically significant relationship between treatment and developing AIDS. I will also use Fisher's exact test as an additional check.
 
 <!--Decide on your methods:  use "variable analysis" or other appropriate descriptors.  Make sure to choose at least one graphical method and at least one numerical method. Discuss what data manipulations may be needed for example subsetting or other binning procedures and what sort of graphical displays and inferential tools will be used!-->
 
@@ -46,18 +57,24 @@ For this assigment, I'm going to use the cat_cat file because our vairables are 
 
 The following bar charts compare the number and percentage of female patients who developed AIDS in the drug and placebo treatment groups. This will help show whether the drug group had fewer AIDS cases than the placebo group. If the drug is effective, we would expect the percentage of females who developed AIDS to be lower in the drug group.
 
+
 ```{r}
-femaleData <- triUmp %>%
-  filter(gender == "F")
+femaleTable <- xtabs(~treatment + infected, data=femaleData)
 
-femaleTable <- xtabs(~infected + treatment, data=femaleData)
+barchartGC(~treatment + infected,
+           data=femaleData,
+           main="AIDS Outcomes by Treatment Among Females",
+           xlab="Treatment and infection outcomes",
+           ylab="Number of females")
 
-barchartGC(~infected + treatment, data=femaleData)
-
-barchartGC(~infected + treatment, data=femaleData,
-           type="percent")
-
+barchartGC(~treatment + infected,
+           data=femaleData,
+           type="percent",
+           main="Percentage of AIDS Outcomes by Treatment Among Females",
+           xlab="Treatment and infection outcomes",
+           ylab="Percent within treatment group")
 ```
+
 
 The graphical results show that the females in the drug treatment group had a higher percentage of AIDS cases compared to the females in the placebo group. This is not what we would expect if the preventative drug were effective. The percentage of females who developed AIDS was higher in the drug group than in the placebo group.
 
@@ -77,7 +94,8 @@ The numerical results show that out of 5,694 females who received the drug, 210 
 
 Out of 6,074 females who received the placebo, 147 developed AIDS. This represents approximately 2.42% of the placebo group.
 
-The results show that the percentage of females who developed AIDS was higher in the drug group than in the placebo group. Based on these numerical results, the drug does not appear to be effective at preventing AIDS among females.
+The results show that females who received the drug had a higher percentage of AIDS cases compared to females who received the placebo. The drug group had a 3.69% rate of developing AIDS, while the placebo group had a 2.42% rate. This suggests that the preventative drug does not appear to be effective among female patients in this dataset.
+
 
 ## Inferential Results
 
@@ -94,7 +112,7 @@ fisher.test(femaleTable)
 
 The chi-square test resulted in a test statistic of 15.634 with 1 degree of freedom and a p-value of 0.00007686. Since the p-value is less than 0.05, we reject the null hypothesis and conclude that there is a statistically significant relationship between treatment and developing AIDS among female patients.
 
-The Fisher's exact test also resulted in a p-value of 0.00006596, which is less than 0.05. This supports the conclusion from the chi-square test. The odds ratio is 1.54, indicating that females in the drug treatment group had approximately 1.54 times the odds of developing AIDS compared to females in the placebo group.
+The Fisher's exact test also resulted in a p-value of 0.00006596, which is less than 0.05. This supports the conclusion from the chi-square test. The odds ratio is 1.54, indicating that females in the drug treatment group had approximately 1.54 times the odds of developing AIDS compared to females in the placebo group. The 95% confidence interval for the odds ratio is 1.24 to 1.93.
 
 The expected counts under the null hypothesis were all greater than 5, so the chi-square test's expected-count condition was satisfied. The observations are assumed to be independent, with each patient represented in only one treatment group.
 
