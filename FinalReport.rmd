@@ -104,6 +104,8 @@ The expected counts under the null hypothesis were all greater than 5, so the ch
 
 <!--Discussion and conclusion here.  If you found a relationship be sure to consider whether the relationship occurs because one of the variavbles causes the other, or whether they perhasps are related for some other reason.  Watch the chapter 6 videos from the GeorgeTown videos collection.!-->
 
+The purpose of this project was to determine whether the preventative AIDS drug triUmpsal appeared to be effective among female patients. After comparing the drug and placebo groups, the results showed that 3.69% of females who received the drug developed AIDS, compared to 2.42% of females who received the placebo. The graphical and numerical results showed a higher percentage of AIDS cases in the drug group. The inferential results also showed a statistically significant relationship between treatment and developing AIDS. We rejected the null hypothesis because the p-value was less than 0.05. Based on these results, triUmpsal does not appear to be effective at preventing AIDS among female patients in this dataset. In fact, the females who received the drug had higher odds of developing AIDS than those who received the placebo.
 
+Although there is a significant relationship between treatment and developing AIDS, this does not automatically prove that the drug caused the higher rate of AIDS. Other factors and the design of the clinical trial should also be considered. Further investigation would be needed before making conclusions about the drug's safety and effectiveness.
 
 
