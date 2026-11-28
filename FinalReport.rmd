@@ -84,17 +84,26 @@ The results show that the percentage of females who developed AIDS was higher in
 <!--State hypothesis clearly.  Make sure your discussion of the inferential test covers all the aspects that the test output produces, such as test statistic, p-value etc.  Make a decision about the null hypothesis, explain the assumptions on which the selected test/procedure was based, and why the chosen procedure satisfys the assumptions and is appropriate to answer the research question!-->
 
 
+```{r}
+chisq.test(femaleTable)
+
+chisqtestGC(femaleTable)
+
+fisher.test(femaleTable)
+```
+
+The chi-square test resulted in a test statistic of 15.634 with 1 degree of freedom and a p-value of 0.00007686. Since the p-value is less than 0.05, we reject the null hypothesis and conclude that there is a statistically significant relationship between treatment and developing AIDS among female patients.
+
+The Fisher's exact test also resulted in a p-value of 0.00006596, which is less than 0.05. This supports the conclusion from the chi-square test. The odds ratio is 1.54, indicating that females in the drug treatment group had approximately 1.54 times the odds of developing AIDS compared to females in the placebo group.
+
+The expected counts under the null hypothesis were all greater than 5, so the chi-square test's expected-count condition was satisfied. The observations are assumed to be independent, with each patient represented in only one treatment group.
+
+
+
 # Discussion and Conclusion
 
 <!--Discussion and conclusion here.  If you found a relationship be sure to consider whether the relationship occurs because one of the variavbles causes the other, or whether they perhasps are related for some other reason.  Watch the chapter 6 videos from the GeorgeTown videos collection.!-->
 
 
-```{r}
-nrow(femaleData)
-
-table(femaleData$infected)
-
-table(femaleData$treatment, femaleData$infected)
-```
 
 
